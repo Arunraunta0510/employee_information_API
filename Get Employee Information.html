@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>API Documentation - Get Employee Information</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #06563f;
+      --secondary: #06563f;
+      --accent: #ffffff;
+      --bg-light: #fdfbfb;
+      --text-dark: #ffffff;
+      --text-light: #fff;
+      --method-post: #007bff;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    header {
+      background: var(--primary);
+      color: var(--text-light);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    header img {
+      height: 80px;
+      border-radius: 0;
+      background: none;
+      padding: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #06563f;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .method-badge {
+      display: inline-block;
+      background: var(--method-post);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      margin-right: 10px;
+      box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+    }
+
+    h2 {
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+    }
+
+    h3 {
+      color: var(--accent);
+      margin-top: 30px;
+      font-size: 1.2rem;
+    }
+
+    h4 {
+      color: var(--accent);
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 5px 0;
+      color: #ffffff;
+    }
+
+    pre {
+      background: #1a1a1a;
+      padding: 15px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+      color: #ffffff;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    pre:hover {
+      transform: scale(1.01);
+      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.1);
+    }
+
+    code {
+      font-family: "Courier New", monospace;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    footer {
+      background: var(--primary);
+      color: var(--text-light);
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .endpoint-section {
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #333;
+    }
+
+    thead tr {
+      border-bottom: 2px solid #007bff;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 8px;
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #eee;
+    }
+
+    td {
+      padding: 8px;
+      color: #333;
+    }
+
+    .table-container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 1px solid #ddd;
+    }
+
+    .badge-optional {
+      background: #f8f9fa;
+      color: #6c757d;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.85em;
+      border: 1px solid #dee2e6;
+    }
+
+    .badge-required {
+      background: #ffebee;
+      color: #d32f2f;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.85em;
+      border: 1px solid #ffcdd2;
+    }
+
+    .back-button {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-left: auto;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+    }
+
+    .back-button:hover {
+      background: #f0f0f0;
+    }
+
+    .nested-field {
+      padding-left: 24px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="HROne_Logo.jpg" alt="HROne Logo">
+    <h1>API Documentation</h1>
+    </header>
+
+  <main>
+    <h2><span class="method-badge">POST</span> Employee | Get employee information</h2>
+
+    <section class="endpoint-section">
+      <h4>URL</h4>
+      <pre>https://openapi.hrone.cloud/api/external/employees</pre>
+
+      <h4>Headers</h4>
+      <pre>API-Key: &lt;de45762a085fbd4d957b0451ec550aa8f09003bac52508e22f97df902d2c2187&gt;
+domainCode: &lt;tciexpress&gt;
+Content-Type: application/json</pre>
+
+      <h4>Body</h4>
+      <pre>{
+  "company": null,
+  "businessUnit": null,
+  "department": null,
+  "subDepartment": null,
+  "grade": null,
+  "designation": null,
+  "level": null,
+  "branch": null,
+  "subBranch": null,
+  "region": null,
+  "employeeCode": "UTL009",
+  "employeeName": null,
+  "mobileNumber": null,
+  "employeeStatus": null,
+  "employeeType": null,
+  "fromDateOfJoining": "2025-01-03",
+  "toDateOfJoining": "2025-01-03",
+  "fromDateOfLeaving": "2025-01-03",
+  "toDateOfLeaving": "2025-01-03",
+  "fromUpdatedDate": "2025-01-03",
+  "toUpdatedDate": "2025-01-03",
+  "fromCreatedDate": "2025-01-03",
+  "toCreatedDate": "2025-01-03",
+  "pagination": {
+    "pageNumber": 1,
+    "pageSize": 5
+  }
+}</pre>
+    </section>
+
+    <section>
+      <h3>Header Parameters</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">API-Key</td>
+              <td>String</td>
+              <td><span class="badge-required">required</span></td>
+              <td>Customer Unique API Key</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">domainCode</td>
+              <td>String</td>
+              <td><span class="badge-required">required</span></td>
+              <td>Customer Domain Code.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h3>Request Body Parameters</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">company</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The name of the company the employee works for.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">businessUnit</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The business unit of the company.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">department</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The department employee works in.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">subDepartment</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The sub-department employee works in.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">grade</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The grade of the employee.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">designation</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The designation of the employee.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">level</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The level of the employee.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">branch</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The branch of the company where the employee works.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">subBranch</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The sub-branch the employee is part of.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">region</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The region where the employee is located.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">employeeCode</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The unique code or Id for the employee.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">employeeName</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The name of the employee.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">mobileNumber</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The mobile number of the employee.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">employeeStatus</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The employment status.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">employeeType</td>
+              <td>String</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The type of the employment.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">fromDateOfJoining</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The start date of the joining date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">toDateOfJoining</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The end date of the joining date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">fromDateOfLeaving</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The start date of the leaving date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">toDateOfLeaving</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The end date of the leaving date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">fromUpdatedDate</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The start date of the updated date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">toUpdatedDate</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The end date of the updated date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">fromCreatedDate</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The start date of the created date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">toCreatedDate</td>
+              <td>Date</td>
+              <td><span class="badge-optional">optional</span></td>
+              <td>The end date of the created date range.</td>
+            </tr>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">pagination</td>
+              <td>Object</td>
+              <td><span class="badge-required">required</span></td>
+              <td>The object for the pagination.</td>
+            </tr>
+            <tr>
+              <td class="nested-field" style="font-family: 'Courier New', monospace;">pageNumber</td>
+              <td>Number</td>
+              <td><span class="badge-required">required</span></td>
+              <td>The current page number.</td>
+            </tr>
+            <tr>
+              <td class="nested-field" style="font-family: 'Courier New', monospace;">pageSize</td>
+              <td>Number</td>
+              <td><span class="badge-required">required</span></td>
+              <td>The page size.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h3>Response Parameters</h3>
+      <div class="table-container">
+        <h4 style="color: #007bff; margin: 0 0 15px 0;">Success 200</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">employeeInfo</td>
+              <td>String[]</td>
+              <td>List of employee information as String matching the filters provided in the request.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Sample Success Response</h3>
+      <pre>HTTP/1.1 200 OK
+{
+  "employeeInfo": [
+    {
+      "employee id": "10",
+      "employee Code": "UTL009",
+      "first Name": "Kadam",
+      "middle name usss": "khan",
+      "last name": "disuza",
+      "work email": "harsh.pathania@hrone.cloud",
+      "mobile number": "9582028177",
+      "employee photo": "Capture4.PNG",
+      "employee photo path": "profile/dp/10/BHcxA43bVE_Capture4.PNG",
+      "virtual employee photo path": "https://uneecopswebappcdn1.blob.core.windows.net/securedocuments/dgn5/profile/dp/10/BHcxA43bVE_Capture4.PNG?sv=2018-11-09&sr=c&sig=w653RR8ej9OH2kYGl2hr72yUD56WEJBd2dv9YAwFTi4%3D&se=9999-12-31T18%3A29%3A59Z&sp=r",
+      "employee thumbnail photo path": "profile/dp/10/RSZ_BHcxA43bVE_Capture4.PNG",
+      "date of birth": "12/23/2024 8:25:03 AM",
+      "date of joining": "12/23/2021 8:25:03 AM",
+      "date of Confirmation": "10/13/2018 12:00:00 AM",
+      "date of Leaving 1": "",
+      "date of Resignation": "",
+      "date of retirement": "6/6/2045 12:00:00 AM",
+      "date of Settlement": "",
+      "other status date": "5/11/2016 12:00:00 AM",
+      "other status remarks": "Other Status Remarks",
+      "business Unit Again": "BUSINESSUNIT 113",
+      "company 11111111111111111111": "UneecopTech1",
+      "pK_DEPT_CODE": "12",
+      "department 22": "TEST002",
+      "pK_SUBDEPT_CODE": "1",
+      "sub department  99": "TEST_SUB",
+      "pK_DESIG_CODE": "17",
+      "designation 1456": "SD1",
+      "branch SS": "Noida Branch15",
+      "sub branch SS": "Noida S",
+      "grade 566d": "DeGrade",
+      "level tkio": "Lower Level",
+      "reporting manager12": "UTL006 #Misthi .",
+      "functional manager 2": "UTL009 #Kadam khan disuza",
+      "employment type 1ttttttttttttttttt": "Permanent",
+      "employment status": "Confirmed",
+      "prefix": "Mr.",
+      "gender": "Male",
+      "blood group": "O+",
+      "employee Other Status adiyya": "Not Applicable ",
+      "nationality": "ing",
+      "biometric Id": "L&T Demo",
+      "skill TypeD": "Unskilled",
+      "region pwswss": "Delhi",
+      "isd code": "92",
+      "branch state code": "100",
+      "branch state name": "Uttarakhand",
+      "pan no.": "PANNOTAVBL",
+      "aadhar no.": "1234123456",
+      "passport no.": "were545435trt4546565",
+      "personal email": "usman_ali@gmail.com",
+      "emergency contact name": "J Su Mu",
+      "emergency contact no.": "3453454354",
+      "passport expiry date": "10/10/2050 12:00:00 AM",
+      "relation": "Other",
+      "permanent Address": "aa1212",
+      "permanent pin": "848101",
+      "permanent country": "Nepal",
+      "permanent state": "Andhra Pradesh",
+      "permanent city": "Naharlagun",
+      "current Address": "aa1212",
+      "current pin": "121212",
+      "current Country": "Nepal",
+      "current state": "Andhra Pradesh",
+      "current city": "Naharlagun",
+      "father name": "Chetan",
+      "father date of birth": "6/10/2020 12:00:00 AM",
+      "mother name": "xcXCq",
+      "mother Date of Birth": "6/10/2020 12:00:00 AM",
+      "spouse name": "Mita",
+      "spouse date of birth": "10/10/1990 12:00:00 AM",
+      "marital status": "Married",
+      "marriage date": "12/23/2020 8:25:03 AM",
+      "parents Mediclaim": "",
+      "reporting manager code": "UTL006",
+      "reporting manager name": "Misthi .",
+      "reporting manager email": "workin344g@no.com",
+      "functional manager code": "UTL009",
+      "functional manager name": "Kadam khan disuza",
+      "functional manager email": "harsh.pathania@hrone.cloud",
+      "created date": "1/31/2024 12:54:55 AM",
+      "updated date": "12/14/2024 10:41:34 AM",
+      "reference Id": ""
+    }
+  ]
+}</pre>
+    </section>
+
+    <section>
+      <h3>Error Responses</h3>
+      <div class="table-container">
+        <h4 style="color: #007bff; margin: 0 0 15px 0;">Error 4xx</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family: 'Courier New', monospace;">401</td>
+              <td>String</td>
+              <td>Unauthorized - The request is missing a required header or API-Key is invalid<br>• Missing Header<br>• Invalid API Key</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Sample Error Response</h4>
+      <pre>HTTP/1.1 401 Unauthorized
+Please provide the header with an appropriate value</pre>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span>2025</span> Uneecops Workplace Solutions Private Limited | All rights reserved.
+  </footer>
+</body>
+
+</html>
